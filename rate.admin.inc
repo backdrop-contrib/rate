@@ -497,7 +497,7 @@ function rate_widget_form($form, &$form_state, $id = NULL) {
     '#type' => 'checkboxes',
     '#title' => t('Roles'),
     '#options' => $roles,
-    '#default_value' => $widget->roles,
+    '#default_value' => (array) $widget->roles,
     '#description' => t('Allow voting only for the selected role(s). If you select no roles, all users are allowed to vote.'),
   );
   $form['permissions']['allow_voting_by_author'] = array(
