@@ -1,8 +1,13 @@
 .rate-thumbs-up-btn-up {
   display: inline-block;
-  background: url(../thumbs-up-down/thumbs.png) no-repeat 0 0;
+  background: url(../thumbs-up-down/thumbs.png) no-repeat 0 -24px;
   width: 24px;
   height: 24px;
   text-indent: -9999px;
 }
-
+/* Orange once the visitor has voted, and on hover or focus; grey before. */
+.rate-thumbs-up-btn-up:hover,
+.rate-thumbs-up-btn-up:focus,
+.rate-thumbs-up-btn-up.rate-voted {
+  background-position: 0 0;
+}
