@@ -1447,7 +1447,12 @@ function rate_preprocess_rate_template_number_up_down(&$variables) {
 function rate_preprocess_rate_template_thumbs_up(&$variables) {
   extract($variables);
 
-  $variables['up_button'] = theme('rate_button', array('text' => $links[0]['text'], 'href' => $links[0]['href'], 'class' => 'rate-thumbs-up-btn-up'));
+  // There is only one button, so any vote is a vote for it.
+  $up_classes = 'rate-thumbs-up-btn-up';
+  if (isset($results['user_vote'])) {
+    $up_classes .= ' rate-voted';
+  }
+  $variables['up_button'] = theme('rate_button', array('text' => $links[0]['text'], 'href' => $links[0]['href'], 'class' => $up_classes));
 
   $info = array();
   if ($mode == RATE_CLOSED) {
