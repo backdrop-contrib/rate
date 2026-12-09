@@ -11,13 +11,15 @@ function rate_expiration_form_rate_widget_form_alter(&$form, &$form_state) {
     return;
   }
 
+  // The expiration settings are saved on the widget itself, in rate.settings
+  // (see rate_expiration_rate_widget_insert() and
+  // rate_expiration_rate_widget_update()).
+  $widget = new stdClass();
   if (!empty($form['#widget_id'])) {
-    // TODO This variable was probably removed in Backdrop without replacement.
-    $widgets = config_get('rate_expiration.settings', RATE_VAR_WIDGETS, array());
-    $widget = $widgets[$form['#widget_id']];
-  }
-  else {
-    $widget = new stdClass();
+    $widgets = _rate_config_array_to_object(config_get('rate.settings', RATE_VAR_WIDGETS));
+    if (isset($widgets[$form['#widget_id']])) {
+      $widget = $widgets[$form['#widget_id']];
+    }
   }
 
   $form['expiration'] = array(
