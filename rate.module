@@ -545,12 +545,15 @@ function rate_get_results($content_type, $content_id, $widget_id) {
     'value_type' => $widget->value_type,
   );
   if (!$user->uid) {
-    $criteria += array('vote_source' => ip_address());
+    // Voting API stores a hash of the IP address, not the address itself.
+    $criteria += votingapi_current_user_identifier();
   }
   if ($user_vote = votingapi_select_votes($criteria)) {
     // Check the anonymous window. We should not display this vote when its anonymous and casted too long ago.
-    // TODO This variable was probably removed in Backdrop without replacement.
-    $anonymous_window = config_get('rate.settings', 'votingapi_anonymous_window', 86400);
+    $anonymous_window = config_get('votingapi.settings', 'votingapi_anonymous_window');
+    if ($anonymous_window === NULL) {
+      $anonymous_window = 86400;
+    }
     // Use a minimum of 5 seconds. Needed to get the anonymous vote directly after the user has voted.
     if ($anonymous_window != -1) {
       $anonymous_window = max(5, $anonymous_window);
