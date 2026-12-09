@@ -1539,8 +1539,22 @@ function rate_machine_name_exists($machine_name) {
   return FALSE;
 }
 
+/**
+ * Converts the stored widget list into an array of widget objects.
+ *
+ * @param array|string $config
+ *   The widget list from rate.settings. Sites installed before the default
+ *   config shipped an empty list have an empty string here until the first
+ *   widget is saved.
+ *
+ * @return array
+ *   The widgets as objects, keyed by widget ID.
+ */
 function _rate_config_array_to_object($config) {
   $new_config = array();
+  if (!is_array($config)) {
+    return $new_config;
+  }
   foreach ($config as $key => $value) {
     $new_config[$key] = json_decode(json_encode($value), FALSE);
   }
